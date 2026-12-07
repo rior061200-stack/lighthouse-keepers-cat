@@ -1,0 +1,142 @@
+/* The Lighthouse Keeper's Cat — painted storybook look, no external assets */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #1d2b38;
+  color: #f3ead2;
+  display: flex;
+  justify-content: center;
+}
+#app {
+  width: min(1280px, 100vw);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #24384a;
+  box-shadow: 0 0 60px rgba(0,0,0,.55);
+}
+#topbar {
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 18px;
+  background: linear-gradient(#2f4a61, #24384a);
+  border-bottom: 3px solid #d9a441;
+}
+#title-block h1 { font-size: 26px; letter-spacing: .5px; color: #ffe9a8; }
+#scene-name { font-style: italic; color: #bcd3e2; font-size: 15px; }
+#storm-box {
+  margin-left: auto; display: flex; align-items: center; gap: 8px;
+  background: #16222e; border: 2px solid #5b6b7a; border-radius: 999px;
+  padding: 4px 14px 4px 8px; font-size: 15px;
+}
+#storm-box b { color: #ffd94d; font-size: 18px; }
+#storm-box.low { border-color: #e05d4d; animation: pulse 1s infinite; }
+#storm-box.low b { color: #ff8a7a; }
+@keyframes pulse { 50% { background: #3a1f1c; } }
+#top-buttons { display: flex; gap: 8px; }
+button {
+  font-family: Georgia, serif; font-size: 15px; cursor: pointer;
+  background: #d9a441; color: #2a1f08; border: none; border-radius: 8px;
+  padding: 8px 14px; font-weight: bold;
+}
+button:hover { background: #f0bc55; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+#stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: #0e1a24; overflow: hidden;
+}
+#scene-holder, #scene-holder svg { width: 100%; height: 100%; display: block; }
+#hotspot-layer { position: absolute; inset: 0; }
+.hotspot {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 54px; height: 54px; border-radius: 50%;
+  border: 3px solid rgba(255, 233, 168, .95);
+  background: rgba(20, 40, 60, .35);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; padding: 0;
+  animation: bob 2.2s ease-in-out infinite;
+  box-shadow: 0 0 0 0 rgba(255, 217, 77, .6);
+}
+.hotspot::after {
+  content: ""; position: absolute; inset: -9px; border-radius: 50%;
+  border: 2px solid rgba(255, 217, 77, .5); animation: ring 2.2s ease-out infinite;
+}
+@keyframes ring { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes bob { 50% { transform: translate(-50%, calc(-50% - 6px)); } }
+.hotspot svg { width: 30px; height: 30px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.hotspot:hover, .hotspot:focus-visible { background: rgba(217, 164, 65, .55); outline: 3px solid #fff; }
+.hotspot .tip {
+  position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+  background: #16222e; color: #ffe9a8; border: 1px solid #d9a441; border-radius: 6px;
+  padding: 3px 10px; font-size: 14px; white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity .15s;
+}
+.hotspot:hover .tip, .hotspot:focus-visible .tip { opacity: 1; }
+.hotspot.nav { border-style: dashed; background: rgba(46, 125, 70, .45); }
+.hotspot.taken { display: none; }
+
+#character {
+  position: absolute; width: 110px; height: 190px; cursor: pointer; z-index: 5;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.45));
+  transition: transform .2s;
+}
+#character:hover { transform: scale(1.05); }
+#character:focus-visible { outline: 3px solid #fff; border-radius: 12px; }
+
+#dialogue {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: #f7ecd2; color: #2a2113; border-top: 3px solid #d9a441;
+  padding: 14px 20px; min-height: 78px;
+}
+#speaker {
+  flex: none; background: #2f4a61; color: #ffe9a8; font-weight: bold;
+  border-radius: 999px; padding: 6px 14px; font-size: 15px; margin-top: 2px;
+}
+#dialogue-text { font-size: 19px; line-height: 1.45; font-style: italic; }
+
+#inventory-bar {
+  display: flex; align-items: center; gap: 12px;
+  background: #16222e; padding: 10px 18px; border-top: 2px solid #3c556b;
+  min-height: 74px;
+}
+#inv-label { font-weight: bold; color: #ffe9a8; font-size: 17px; }
+#inventory { display: flex; gap: 10px; flex: 1; min-height: 54px; align-items: center; }
+.inv-slot {
+  width: 54px; height: 54px; border-radius: 10px;
+  background: #24384a; border: 2px dashed #5b6b7a;
+  display: flex; align-items: center; justify-content: center; position: relative;
+}
+.inv-slot.full { border-style: solid; border-color: #d9a441; background: #2f4a61; }
+.inv-slot button {
+  width: 100%; height: 100%; background: transparent; padding: 0; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.inv-slot button:hover { background: rgba(217,164,65,.25); }
+.inv-slot svg { width: 36px; height: 36px; }
+.inv-slot.selected { outline: 3px solid #ffe9a8; background: #4a5d23; }
+.inv-slot .inv-name {
+  position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+  background: #16222e; color: #ffe9a8; font-size: 12px; padding: 2px 8px;
+  border-radius: 5px; white-space: nowrap; display: none; z-index: 9;
+}
+.inv-slot:hover .inv-name { display: block; }
+#inventory-empty { color: #7e93a6; font-style: italic; }
+#objective { font-size: 14px; color: #bcd3e2; font-style: italic; max-width: 300px; text-align: right; }
+
+#overlay, #help-overlay {
+  position: fixed; inset: 0; background: rgba(10, 18, 26, .82);
+  display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.hidden { display: none !important; }
+#overlay-card, #help-card {
+  background: #f7ecd2; color: #2a2113; border: 4px solid #d9a441; border-radius: 16px;
+  padding: 32px 36px; max-width: 560px; text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+#overlay-card h2, #help-card h2 { font-size: 30px; margin-bottom: 12px; color: #7d5732; }
+#overlay-card p, #help-card p { font-size: 18px; line-height: 1.5; margin-bottom: 14px; }
+#help-card { text-align: left; }
+#help-card ul { margin: 0 0 14px 22px; font-size: 17px; line-height: 1.6; }
+#overlay-card button, #help-card button { font-size: 18px; padding: 10px 26px; margin-top: 6px; }
+#help-card button { display: block; margin: 6px auto 0; }

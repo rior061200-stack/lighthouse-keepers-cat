@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lighthouse Keeper's Cat — A Point &amp; Click Adventure</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>The Lighthouse Keeper&rsquo;s Cat</h1>
+      <p id="scene-name">The Keeper&rsquo;s Cottage</p>
+    </div>
+    <div id="storm-box" title="Moves left before the storm arrives">
+      <svg viewBox="0 0 64 40" width="42" height="26" aria-hidden="true">
+        <path d="M18 32a10 10 0 0 1-2-19.8A14 14 0 0 1 43 8a11 11 0 0 1 11 11 9 9 0 0 1-4 13z" fill="#5b6b7a"/>
+        <path d="M20 40l-4 6M32 40l-4 6M44 40l-4 6" stroke="#7fb3e8" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span id="storm-text">Storm in <b id="moves-left">30</b> moves</span>
+    </div>
+    <div id="top-buttons">
+      <button id="sound-btn" type="button" aria-pressed="true">Sound: On</button>
+      <button id="help-btn" type="button">How to play</button>
+      <button id="restart-btn" type="button">Restart</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <!-- Shared painted gradients for all scenes -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8ec9ee"/><stop offset=".55" stop-color="#cfe8f7"/><stop offset="1" stop-color="#f7e3b0"/>
+        </linearGradient>
+        <linearGradient id="skyStorm" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3c4a5c"/><stop offset=".6" stop-color="#6b7c90"/><stop offset="1" stop-color="#a8b6c4"/>
+        </linearGradient>
+        <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3f7ea6"/><stop offset="1" stop-color="#20506e"/>
+        </linearGradient>
+        <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e8cfa3"/><stop offset="1" stop-color="#c9a06b"/>
+        </linearGradient>
+        <linearGradient id="wallGrad2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e8cfa3"/><stop offset="1" stop-color="#c9a06b"/>
+        </linearGradient>
+        <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a97c50"/><stop offset="1" stop-color="#7d5732"/>
+        </linearGradient>
+        <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#79b657"/><stop offset="1" stop-color="#4c8a35"/>
+        </linearGradient>
+        <linearGradient id="towerGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f4ead6"/><stop offset=".5" stop-color="#e8d9b8"/><stop offset="1" stop-color="#cbb287"/>
+        </linearGradient>
+        <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff6c9"/><stop offset="1" stop-color="#ffd94d"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#ffe98a" stop-opacity=".95"/>
+          <stop offset=".6" stop-color="#ffd94d" stop-opacity=".45"/>
+          <stop offset="1" stop-color="#ffd94d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+    </svg>
+    <div id="scene-holder"></div>
+    <div id="hotspot-layer"></div>
+    <div id="character" title="Mara, the lighthouse keeper" role="button" tabindex="0" aria-label="Talk to Mara"></div>
+  </main>
+
+  <section id="dialogue" aria-live="polite">
+    <span id="speaker">Mara</span>
+    <p id="dialogue-text">The storm is coming and the great lamp is dark. I need oil, matches and a clean lens — and I&rsquo;d better hurry.</p>
+  </section>
+
+  <footer id="inventory-bar">
+    <span id="inv-label">Satchel</span>
+    <div id="inventory"></div>
+    <span id="objective">Goal: light the great lamp before the storm arrives.</span>
+  </footer>
+</div>
+
+<div id="overlay" class="hidden">
+  <div id="overlay-card">
+    <h2 id="overlay-title"></h2>
+    <p id="overlay-text"></p>
+    <button id="overlay-btn" type="button">Play again</button>
+  </div>
+</div>
+
+<div id="help-overlay" class="hidden">
+  <div id="help-card">
+    <h2>How to play</h2>
+    <p><b>Goal:</b> Light the great lamp in the lighthouse before the storm arrives. You have <b>30 moves</b> — every walk between places and every puzzle action uses one move. Talking is free.</p>
+    <ul>
+      <li><b>Click</b> glowing hotspots to look, take things and use them.</li>
+      <li><b>Click an item in your satchel</b>, then click something in the scene to use it there.</li>
+      <li><b>Click Mara</b> (the keeper) any time for a hint.</li>
+      <li>Keyboard: <b>Tab</b> moves between hotspots, <b>Enter</b> activates one.</li>
+    </ul>
+    <p>Feed the cat an apple and she may show you something useful. The shed key is in the cottage. The lamp needs a clean lens, oil and a flame — in that order.</p>
+    <button id="help-close" type="button">Got it</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
