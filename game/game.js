@@ -43,80 +43,151 @@ const ICONS = {
 };
 const ITEM_NAMES = { key: 'Brass Key', oil: 'Oil Can', apple: 'Red Apple', matches: 'Matches', rag: 'Clean Rag' };
 
-/* ---------- Mara, the keeper (drawn once, positioned per scene) ---------- */
-const MARA_SVG = `<svg viewBox="0 0 110 190" width="110" height="190" aria-hidden="true">
-  <ellipse cx="55" cy="182" rx="34" ry="7" fill="rgba(0,0,0,.3)"/>
+/* ---------- Mara, the keeper (drawn once, positioned per scene) ----------
+   Yellow oilskin coat, red scarf, and a lit hand-lantern. */
+const MARA_SVG = `<svg viewBox="0 0 110 190" width="138" height="238" aria-hidden="true">
+  <ellipse cx="55" cy="184" rx="36" ry="7" fill="rgba(0,0,0,.3)"/>
   <path d="M38 178 L42 150 L68 150 L72 178 Z" fill="#5b4632"/>
+  <path d="M40 176 h13 v9 h-15 z M57 176 h13 v9 h-15 z" fill="#2a2113"/>
   <path d="M36 152 C30 110 34 78 55 74 C76 78 80 110 74 152 C66 158 44 158 36 152Z" fill="#f2c230"/>
   <path d="M36 152 C30 110 34 78 55 74 L55 158 C44 158 38 156 36 152Z" fill="#e0aa1e"/>
+  <circle cx="55" cy="104" r="3" fill="#8a6a2f"/><circle cx="55" cy="122" r="3" fill="#8a6a2f"/><circle cx="55" cy="140" r="3" fill="#8a6a2f"/>
+  <path d="M38 82 q17 -10 34 0 l2 10 q-18 -8 -38 0z" fill="#c0392b"/>
+  <path d="M40 90 q-14 6 -12 26 q2 10 10 8 q4 -14 8 -26z" fill="#c0392b"/>
+  <path d="M40 90 q-14 6 -12 26" stroke="#96281b" stroke-width="2" fill="none"/>
   <circle cx="55" cy="58" r="20" fill="#f2c9a0"/>
   <path d="M33 56 C30 34 42 26 55 26 C68 26 80 34 77 56 C70 46 40 46 33 56Z" fill="#f2c230"/>
   <path d="M30 58 Q55 44 80 58 L80 52 Q55 38 30 52Z" fill="#d9a41e"/>
   <circle cx="47" cy="58" r="2.6" fill="#2a2113"/><circle cx="63" cy="58" r="2.6" fill="#2a2113"/>
+  <circle cx="48" cy="56.5" r=".9" fill="#fff"/><circle cx="64" cy="56.5" r=".9" fill="#fff"/>
   <path d="M49 68 Q55 72 61 68" stroke="#2a2113" stroke-width="2" fill="none" stroke-linecap="round"/>
   <circle cx="42" cy="66" r="4" fill="#e89a7a" opacity=".7"/><circle cx="68" cy="66" r="4" fill="#e89a7a" opacity=".7"/>
   <path d="M40 96 Q30 120 34 138" stroke="#f2c230" stroke-width="9" fill="none" stroke-linecap="round"/>
-  <path d="M70 96 Q80 120 76 138" stroke="#f2c230" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M70 96 Q84 112 82 128" stroke="#f2c230" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <circle cx="82" cy="140" r="17" fill="#ffd94d" opacity=".35"/>
+  <g transform="translate(82 142)">
+    <rect x="-8" y="-12" width="16" height="22" rx="3" fill="#8a6a2f"/>
+    <rect x="-5" y="-8" width="10" height="14" fill="#ffe98a"/>
+    <rect x="-9" y="-15" width="18" height="4" rx="2" fill="#5b4632"/>
+    <rect x="-9" y="10" width="18" height="3" rx="1.5" fill="#5b4632"/>
+  </g>
 </svg>`;
 
-/* ---------- scenes: painted SVG backdrops ---------- */
+/* ---------- Biscuit the cat: big sitting cat, clear face, curled tail ----------
+   (x, y) is the ground point under her; she is ~105 wide, ~105 tall at scale 1. */
 function catSVG(x, y, s, asleep) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="0" rx="34" ry="16" fill="#e8862e"/>
-    <path d="M28 -6 q22 2 26 16 q-14 4 -26 -6z" fill="#e8862e"/>
-    <circle cx="-26" cy="-16" r="15" fill="#e8862e"/>
-    <path d="M-38 -26 l4 -10 8 8z M-20 -30 l8 -6 2 11z" fill="#e8862e"/>
-    <path d="M-8 -20 q10 -8 20 -2" stroke="#b96a1e" stroke-width="3" fill="none"/>
-    <path d="M4 -12 q10 -6 18 0" stroke="#b96a1e" stroke-width="3" fill="none"/>
+    <ellipse cx="2" cy="2" rx="54" ry="8" fill="rgba(0,0,0,.28)"/>
+    <path d="M30 -4 q34 2 32 26 q-2 18 -28 16 q16 -8 14 -22 q-2 -12 -20 -12z" fill="#e8862e"/>
+    <path d="M44 6 q8 2 8 10" stroke="#b96a1e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M-42 0 q-8 -46 12 -60 q22 -14 42 2 q16 16 14 58 z" fill="#e8862e"/>
+    <path d="M-24 -52 q6 -8 14 -2 M-10 -60 q6 -8 14 -2 M6 -58 q6 -8 14 -2" stroke="#b96a1e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M-10 -34 q16 -10 30 0 q8 16 4 34 l-36 0 q-4 -18 2 -34z" fill="#f7d9a8"/>
+    <ellipse cx="-6" cy="-3" rx="10" ry="6" fill="#f7d9a8"/>
+    <ellipse cx="14" cy="-3" rx="10" ry="6" fill="#f7d9a8"/>
+    <circle cx="2" cy="-76" r="27" fill="#e8862e"/>
+    <path d="M-20 -94 l-8 -20 20 10z M16 -96 l8 -20 10 18z" fill="#e8862e"/>
+    <path d="M-22 -96 l-4 -10 10 5z M20 -98 l4 -10 5 9z" fill="#f2a0a0"/>
+    <path d="M-8 -98 q2 -6 6 -6 M2 -100 q2 -6 6 -6 M12 -98 q2 -6 6 -6" stroke="#b96a1e" stroke-width="3" fill="none" stroke-linecap="round"/>
     ${asleep
-      ? '<path d="M-32 -18 q3 3 6 0 M-22 -18 q3 3 6 0" stroke="#5b4632" stroke-width="2" fill="none" stroke-linecap="round"/>'
-      : '<circle cx="-30" cy="-18" r="2.4" fill="#2a2113"/><circle cx="-20" cy="-18" r="2.4" fill="#2a2113"/>'}
-    <path d="M-34 -8 q4 3 8 0" stroke="#5b4632" stroke-width="2" fill="none" stroke-linecap="round"/>
+      ? '<path d="M-12 -76 q4 4 8 0 M8 -76 q4 4 8 0" stroke="#5b4632" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+      : '<circle cx="-8" cy="-76" r="3.2" fill="#2a2113"/><circle cx="12" cy="-76" r="3.2" fill="#2a2113"/><circle cx="-7" cy="-77.5" r="1.1" fill="#fff"/><circle cx="13" cy="-77.5" r="1.1" fill="#fff"/>'}
+    <path d="M-2 -66 h8 l-4 6z" fill="#c96a7a"/>
+    <path d="M2 -60 q-4 5 -8 4 M2 -60 q4 5 8 4" stroke="#5b4632" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M-22 -64 l-14 -3 M-22 -58 l-14 2 M24 -64 l14 -3 M24 -58 l14 2" stroke="#f7ead2" stroke-width="1.6" stroke-linecap="round"/>
   </g>`;
 }
 
+/* ---------- scenes: painted SVG backdrops ----------
+   Every scene ends with the same two overlays: a vignette (darkened edges,
+   foreground depth) and a low-frequency painted-grain filter. Storm light
+   dims scene by scene: cottage dusk -> garden grey -> lighthouse storm. */
 const SCENES = {
   cottage: {
     name: "The Keeper's Cottage",
     mara: { left: '6%', bottom: '16%' },
     svg: `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
-      <rect width="1280" height="520" fill="url(#wallGrad)"/>
+      <rect width="1280" height="520" fill="url(#wallDusk)"/>
+      <path d="M320 0 V500 M640 0 V500 M960 0 V500" stroke="#b98f5e" stroke-width="2" opacity=".35"/>
+      <rect y="500" width="1280" height="20" fill="#8a6a2f"/>
+      <rect y="516" width="1280" height="4" fill="#6b4a2f"/>
       <rect y="520" width="1280" height="200" fill="url(#woodGrad)"/>
       <path d="M0 560 H1280 M0 620 H1280 M0 680 H1280" stroke="#6b4a2f" stroke-width="3" opacity=".6"/>
       <g><rect x="90" y="80" width="270" height="230" rx="8" fill="#7d5732"/>
-        <rect x="104" y="94" width="242" height="202" fill="url(#skyDay)"/>
-        <rect x="104" y="230" width="242" height="66" fill="url(#seaGrad)"/>
-        <path d="M104 240 q30 -12 60 0 t60 0 t60 0 t62 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+        <rect x="104" y="94" width="242" height="202" fill="url(#skyStorm)"/>
+        <g fill="#5b6b7a" opacity=".9"><ellipse cx="180" cy="130" rx="60" ry="18"/><ellipse cx="290" cy="112" rx="70" ry="20"/></g>
+        <rect x="104" y="230" width="242" height="66" fill="#2c4a63"/>
+        <path d="M104 240 q30 -12 60 0 t60 0 t60 0 t62 0" stroke="#cfe8f7" stroke-width="3" fill="none" opacity=".7"/>
+        <path d="M150 110 l-10 22 M200 100 l-10 22 M250 120 l-10 22 M300 105 l-10 22 M180 200 l-10 22 M280 200 l-10 22" stroke="#cfe8f7" stroke-width="3" stroke-linecap="round" opacity=".7"/>
         <path d="M225 94 v202 M104 195 h242" stroke="#7d5732" stroke-width="10"/>
-        <circle cx="300" cy="130" r="24" fill="#fff3b0"/></g>
+        <path d="M90 80 q30 60 10 150 l-14 0 q14 -80 4 -150z" fill="#a34d4d"/>
+        <path d="M360 80 q-30 60 -10 150 l14 0 q-14 -80 -4 -150z" fill="#a34d4d"/></g>
+      <path d="M120 310 L360 310 L560 640 L300 640 Z" fill="#cfe8f7" opacity=".07"/>
+      <g><rect x="420" y="90" width="120" height="90" rx="6" fill="#f7ecd2" stroke="#7d5732" stroke-width="6"/>
+        <rect x="432" y="102" width="96" height="66" fill="#8fa8bc"/>
+        <path d="M432 150 h96 v18 h-96z" fill="#3f7ea6"/>
+        <path d="M470 104 h12 v46 h-12z" fill="#f4ead6"/>
+        <path d="M468 104 h16 l-3 -8 h-10z" fill="#c05a4a"/>
+        <circle cx="476" cy="112" r="4" fill="#ffd94d"/></g>
+      <g><rect x="560" y="170" width="230" height="14" rx="5" fill="#7d5732"/>
+        <rect x="568" y="128" width="34" height="42" rx="6" fill="#7fb3e8" opacity=".9"/>
+        <rect x="576" y="120" width="18" height="10" rx="3" fill="#5b4632"/>
+        <rect x="612" y="122" width="30" height="48" rx="6" fill="#d9a441" opacity=".9"/>
+        <rect x="618" y="114" width="18" height="10" rx="3" fill="#5b4632"/>
+        <path d="M668 128 h44 l18 20 v22 a6 6 0 0 1-6 6 h-50 a6 6 0 0 1-6-6 v-22z" fill="#4c8a35"/>
+        <path d="M712 128 L736 100" stroke="#4c8a35" stroke-width="8" stroke-linecap="round"/>
+        <path d="M676 148 h30" stroke="#d9f0c9" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="690" cy="140" r="3" fill="#d9f0c9"/>
+        <rect x="748" y="130" width="30" height="40" rx="6" fill="#c06a5a" opacity=".9"/></g>
+      <g><path d="M640 0 v58" stroke="#5b4632" stroke-width="5"/>
+        <path d="M600 58 h80 l-14 26 h-52z" fill="#5b4632"/>
+        <circle cx="640" cy="96" r="34" fill="url(#glow)"/>
+        <circle cx="640" cy="92" r="14" fill="#ffe98a"/>
+        <ellipse cx="640" cy="640" rx="180" ry="30" fill="#ffd94d" opacity=".12"/></g>
       <g><rect x="880" y="280" width="310" height="240" fill="#9a8f80"/>
+        <path d="M880 320 H1190 M880 360 H1190 M880 400 H1190 M880 440 H1190 M880 480 H1190" stroke="#8a7f70" stroke-width="2" opacity=".7"/>
         <rect x="900" y="300" width="270" height="220" fill="#8a7f70"/>
         <rect x="950" y="360" width="170" height="160" rx="8" fill="#2a2113"/>
         <path d="M970 500 h130 l-14 -44 h-102z" fill="#7d5732"/>
         <path d="M985 470 q10 -26 22 -10 q6 -18 18 -4" stroke="#e8862e" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <rect x="870" y="262" width="330" height="22" rx="6" fill="#7d5732"/></g>
+        <circle cx="1000" cy="495" r="4" fill="#e8862e"/><circle cx="1080" cy="498" r="3" fill="#ffd94d"/>
+        <rect x="870" y="262" width="330" height="22" rx="6" fill="#7d5732"/>
+        <rect x="900" y="228" width="10" height="34" fill="#f7ecd2"/><path d="M905 228 q3 -8 0 -12 q-3 4 0 12" fill="#ffd94d"/>
+        <rect x="930" y="236" width="10" height="26" fill="#f7ecd2"/>
+        <circle cx="1120" cy="238" r="22" fill="#f7ecd2" stroke="#7d5732" stroke-width="4"/>
+        <path d="M1120 238 L1120 224 M1120 238 L1130 242" stroke="#2a2113" stroke-width="3" stroke-linecap="round"/></g>
       <g><rect x="430" y="430" width="300" height="18" rx="6" fill="#a97c50"/>
+        <rect x="430" y="430" width="300" height="8" fill="#c06a5a" opacity=".8"/>
         <rect x="448" y="448" width="16" height="110" fill="#7d5732"/><rect x="696" y="448" width="16" height="110" fill="#7d5732"/>
+        <ellipse cx="660" cy="428" rx="26" ry="6" fill="#f7ecd2"/>
+        <rect x="470" y="416" width="46" height="12" rx="2" fill="#3f7ea6"/>
         <g transform="translate(560 408)"><circle cx="0" cy="0" r="11" fill="none" stroke="#e8b73c" stroke-width="6"/><path d="M8 8 L30 30 M24 24 l7-7 M28 28 l5-5" stroke="#e8b73c" stroke-width="6" stroke-linecap="round"/></g></g>
-      <g><rect x="560" y="170" width="230" height="14" rx="5" fill="#7d5732"/>
-        <path d="M600 128 h40 l16 18 v26 a6 6 0 0 1-6 6 h-44 a6 6 0 0 1-6-6 v-26z" fill="#4c8a35"/>
-        <path d="M640 128 L662 104" stroke="#4c8a35" stroke-width="7" stroke-linecap="round"/></g>
       <ellipse cx="640" cy="640" rx="230" ry="36" fill="#a34d4d"/>
-      <ellipse cx="640" cy="640" rx="180" ry="24" fill="#c06a5a"/>
-      ${catSVG(700, 628, 1.5, true)}
+      <ellipse cx="640" cy="640" rx="200" ry="28" fill="none" stroke="#d9a441" stroke-width="3" stroke-dasharray="10 8"/>
+      <ellipse cx="640" cy="640" rx="160" ry="21" fill="#c06a5a"/>
+      <ellipse cx="640" cy="640" rx="90" ry="12" fill="none" stroke="#f7ecd2" stroke-width="2" opacity=".7"/>
+      ${catSVG(700, 632, 1.4, true)}
+      <g><ellipse cx="900" cy="612" rx="66" ry="20" fill="#8a5a2b"/>
+        <path d="M838 612 q10 14 30 14 M880 612 q10 14 30 14 M922 612 q10 14 30 14" stroke="#6b4a2f" stroke-width="3" fill="none"/>
+        <ellipse cx="900" cy="606" rx="52" ry="13" fill="#c06a5a"/>
+        <path d="M1010 616 h54 l-8 18 h-38z" fill="#3f7ea6"/>
+        <ellipse cx="1037" cy="616" rx="27" ry="6" fill="#5b8fc4"/>
+        <circle cx="1037" cy="614" r="4" fill="#f7ecd2" opacity=".6"/></g>
       <g><rect x="1130" y="170" width="120" height="350" rx="8" fill="#7d5732"/>
         <rect x="1144" y="186" width="92" height="320" rx="4" fill="#a97c50"/>
+        <rect x="1158" y="200" width="64" height="130" rx="4" fill="none" stroke="#7d5732" stroke-width="3"/>
+        <rect x="1158" y="350" width="64" height="130" rx="4" fill="none" stroke="#7d5732" stroke-width="3"/>
         <circle cx="1226" cy="350" r="8" fill="#e8b73c"/></g>
-      <g><rect x="420" y="90" width="120" height="90" rx="6" fill="#f7ecd2" stroke="#7d5732" stroke-width="6"/>
-        <path d="M440 160 q40 -70 80 0" stroke="#3f7ea6" stroke-width="5" fill="none"/></g>
-      <circle cx="640" cy="60" r="26" fill="#ffe9a8"/><path d="M640 96 v22" stroke="#7d5732" stroke-width="6"/>
+      <rect width="1280" height="720" fill="#2c3e50" opacity=".10"/>
+      <rect width="1280" height="720" fill="url(#vignette)"/>
+      <rect width="1280" height="720" filter="url(#grain)"/>
     </svg>`,
     hotspots: [
       { id: 'key', x: 44, y: 57, icon: 'take', label: 'Brass key', show: s => !s.flags.keyTaken,
         act: s => { s.flags.keyTaken = true; s.inv.push('key'); sfx.take(); say('Mara', 'The shed key — I knew I left it on the table. One thing found, two to go.'); spend(s, 1); } },
-      { id: 'oil', x: 49, y: 18, icon: 'take', label: 'Oil can', show: s => !s.flags.oilTaken,
+      { id: 'oil', x: 55, y: 18, icon: 'take', label: 'Oil can', show: s => !s.flags.oilTaken,
         act: s => { s.flags.oilTaken = true; s.inv.push('oil'); sfx.take(); say('Mara', 'Lamp oil, full to the brim. The great lamp drinks a lot — this should do it.'); spend(s, 1); } },
-      { id: 'cat', x: 55, y: 87, icon: 'talk', label: 'Biscuit the cat', show: () => true,
+      { id: 'cat', x: 62, y: 70, icon: 'talk', label: 'Biscuit the cat', show: () => true,
         act: s => {
           if (s.selected === 'apple') { useAppleOnCat(s); return; }
           sfx.meow();
@@ -135,28 +206,49 @@ const SCENES = {
     name: 'The Cliff Garden',
     mara: { left: '42%', bottom: '8%' },
     svg: `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
-      <rect width="1280" height="470" fill="url(#skyDay)"/>
-      <circle cx="1080" cy="100" r="46" fill="#fff3b0"/>
-      <g fill="#fff" opacity=".85"><ellipse cx="260" cy="110" rx="90" ry="26"/><ellipse cx="330" cy="130" rx="70" ry="20"/><ellipse cx="700" cy="80" rx="80" ry="22"/></g>
-      <rect y="420" width="1280" height="60" fill="url(#seaGrad)"/>
-      <path d="M0 440 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
-      <rect y="470" width="1280" height="250" fill="url(#grassGrad)"/>
-      <ellipse cx="640" cy="700" rx="420" ry="46" fill="#e8d9b8" opacity=".85"/>
+      <rect width="1280" height="470" fill="url(#skyGarden)"/>
+      <circle cx="1080" cy="100" r="46" fill="#fff3b0" opacity=".45"/>
+      <g fill="#8a97a5" opacity=".9"><ellipse cx="260" cy="110" rx="90" ry="26"/><ellipse cx="330" cy="130" rx="70" ry="20"/><ellipse cx="700" cy="80" rx="80" ry="22"/><ellipse cx="1020" cy="90" rx="110" ry="28"/></g>
+      <g fill="#5b6b7a" opacity=".85"><ellipse cx="520" cy="60" rx="120" ry="24"/><ellipse cx="880" cy="150" rx="100" ry="20"/></g>
+      <path d="M250 130 q12 -12 24 0 M300 100 q12 -12 24 0 M950 150 q12 -12 24 0 M620 90 q12 -12 24 0" stroke="#2a2113" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g><rect x="150" y="392" width="22" height="78" fill="#c9b896"/><rect x="146" y="384" width="30" height="10" fill="#5b4632"/><rect x="172" y="404" width="14" height="14" fill="#2a2113"/><circle cx="179" cy="411" r="5" fill="#ffd94d" opacity=".8"/></g>
+      <rect y="420" width="1280" height="60" fill="#2c4a63"/>
+      <path d="M0 440 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#cfe8f7" stroke-width="3" fill="none" opacity=".6"/>
+      <path d="M0 458 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#cfe8f7" stroke-width="2" fill="none" opacity=".35"/>
+      <rect y="470" width="1280" height="250" fill="url(#grassDusk)"/>
+      <path d="M0 560 q60 -8 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t80 0" stroke="#3f7a2e" stroke-width="3" fill="none" opacity=".6"/>
+      <g><rect x="30" y="540" width="10" height="60" fill="#7d5732"/><rect x="90" y="540" width="10" height="60" fill="#7d5732"/><rect x="150" y="540" width="10" height="60" fill="#7d5732"/><rect x="20" y="556" width="150" height="8" fill="#a97c50"/><rect x="20" y="578" width="150" height="8" fill="#a97c50"/></g>
+      <g fill="#3f7a2e"><circle cx="60" cy="560" r="42"/><circle cx="1240" cy="540" r="46"/><circle cx="1200" cy="580" r="30"/></g>
+      <g><ellipse cx="150" cy="640" rx="14" ry="4" fill="#e8d9b8"/><ellipse cx="300" cy="600" rx="16" ry="5" fill="#e8d9b8"/><ellipse cx="420" cy="645" rx="16" ry="5" fill="#e8d9b8"/><ellipse cx="560" cy="675" rx="16" ry="5" fill="#e8d9b8"/><ellipse cx="700" cy="685" rx="16" ry="5" fill="#e8d9b8"/></g>
+      <g><path d="M120 640 v-22 M132 640 v-18 M144 640 v-22" stroke="#4c8a35" stroke-width="3"/><circle cx="120" cy="614" r="6" fill="#d94f3d"/><circle cx="132" cy="618" r="6" fill="#ffd94d"/><circle cx="144" cy="614" r="6" fill="#f7ecd2"/><path d="M420 660 v-22 M432 660 v-18 M444 660 v-22" stroke="#4c8a35" stroke-width="3"/><circle cx="420" cy="634" r="6" fill="#b678d9"/><circle cx="432" cy="638" r="6" fill="#d94f3d"/><circle cx="444" cy="634" r="6" fill="#ffd94d"/><path d="M980 655 v-22 M992 655 v-18 M1004 655 v-22" stroke="#4c8a35" stroke-width="3"/><circle cx="980" cy="629" r="6" fill="#f7ecd2"/><circle cx="992" cy="633" r="6" fill="#d94f3d"/><circle cx="1004" cy="629" r="6" fill="#ffd94d"/></g>
       <g><rect x="60" y="330" width="220" height="150" fill="url(#wallGrad)"/><path d="M40 340 L170 240 L300 340 Z" fill="#a34d4d"/>
+        <path d="M60 330 L170 250" stroke="#7d5732" stroke-width="6"/>
         <rect x="140" y="400" width="60" height="80" fill="#7d5732"/><circle cx="192" cy="440" r="5" fill="#e8b73c"/>
-        <rect x="90" y="360" width="50" height="50" fill="#bfe0f5" stroke="#7d5732" stroke-width="5"/></g>
+        <rect x="90" y="360" width="50" height="50" fill="#bfe0f5" stroke="#7d5732" stroke-width="5"/>
+        <rect x="84" y="354" width="62" height="10" fill="#4c8a35"/><rect x="84" y="406" width="62" height="10" fill="#4c8a35"/>
+        <path d="M185 250 q40 8 90 -6 q30 -4 44 4" stroke="#8a97a5" stroke-width="7" fill="none" opacity=".8" stroke-linecap="round"/></g>
       <g><rect x="560" y="330" width="26" height="150" fill="#7d5732"/>
-        <circle cx="573" cy="280" r="95" fill="#4c8a35"/><circle cx="500" cy="330" r="60" fill="#5da244"/><circle cx="650" cy="330" r="62" fill="#5da244"/>
-        <circle cx="520" cy="300" r="10" fill="#d94f3d"/><circle cx="600" cy="250" r="10" fill="#d94f3d"/><circle cx="640" cy="320" r="10" fill="#d94f3d"/><circle cx="480" cy="350" r="10" fill="#d94f3d"/></g>
+        <circle cx="573" cy="280" r="95" fill="#4c8a35"/><circle cx="500" cy="330" r="60" fill="#5da244"/><circle cx="650" cy="330" r="62" fill="#5da244"/><circle cx="573" cy="215" r="55" fill="#5da244"/>
+        <circle cx="520" cy="300" r="10" fill="#d94f3d"/><circle cx="600" cy="250" r="10" fill="#d94f3d"/><circle cx="640" cy="320" r="10" fill="#d94f3d"/><circle cx="480" cy="350" r="10" fill="#d94f3d"/><circle cx="560" cy="200" r="10" fill="#d94f3d"/><circle cx="620" cy="290" r="10" fill="#d94f3d"/><circle cx="500" cy="240" r="9" fill="#d94f3d"/>
+        <ellipse cx="573" cy="482" rx="70" ry="10" fill="rgba(0,0,0,.2)"/></g>
       <g><rect x="920" y="360" width="220" height="130" fill="#8a5a2b"/><path d="M900 370 L1030 300 L1160 370 Z" fill="#6b4a2f"/>
+        <path d="M920 352 L1030 306 M940 344 L1030 310 M1140 352 L1030 306 M1120 344 L1030 310" stroke="#5b3d26" stroke-width="3"/>
         <rect x="1000" y="420" width="60" height="70" fill="#5b4632"/>
-        <g transform="translate(1030 448)"><rect x="-14" y="-14" width="28" height="24" rx="3" fill="#d9a441"/><path d="M-10 -12 v-6 a10 10 0 0 1 20 0 v6" fill="none" stroke="#d9a441" stroke-width="4"/></g></g>
+        <g transform="translate(1030 448)"><rect x="-14" y="-14" width="28" height="24" rx="3" fill="#d9a441"/><path d="M-10 -12 v-6 a10 10 0 0 1 20 0 v6" fill="none" stroke="#d9a441" stroke-width="4"/></g>
+        <ellipse cx="900" cy="492" rx="26" ry="18" fill="#a97c50"/><ellipse cx="900" cy="486" rx="26" ry="8" fill="#c9a06b"/>
+        <ellipse cx="1160" cy="488" rx="34" ry="16" fill="#d9b64a"/><ellipse cx="1160" cy="482" rx="34" ry="8" fill="#e8c94a"/></g>
       <g><ellipse cx="330" cy="600" rx="70" ry="18" fill="#8a8f96"/><rect x="290" y="520" width="80" height="70" rx="8" fill="#9aa0a8"/>
         <path d="M280 525 L330 480 L380 525 Z" fill="#7d5732"/><rect x="322" y="470" width="16" height="60" fill="#7d5732"/>
-        <rect x="310" y="540" width="40" height="26" fill="#6b4a2f"/></g>
+        <rect x="310" y="540" width="40" height="26" fill="#6b4a2f"/>
+        <path d="M330 520 q14 20 4 40" stroke="#5b4632" stroke-width="4" fill="none"/>
+        <circle cx="300" cy="545" r="2" fill="#6b6f75"/><circle cx="350" cy="560" r="2" fill="#6b6f75"/><circle cx="320" cy="575" r="2" fill="#6b6f75"/></g>
       <path d="M1080 720 L1180 480 L1240 480 L1160 720 Z" fill="#d8cbb2"/>
       <path d="M1090 700 L1190 470" stroke="#c9b896" stroke-width="4" stroke-dasharray="14 10"/>
-      <g id="garden-cat">${catSVG(790, 625, 1.0, false)}</g>
+      <ellipse cx="1150" cy="700" rx="40" ry="8" fill="#c9b896"/>
+      <g id="garden-cat">${catSVG(790, 625, 1.3, false)}</g>
+      <rect width="1280" height="720" fill="#2c3e50" opacity=".08"/>
+      <rect width="1280" height="720" fill="url(#vignette)"/>
+      <rect width="1280" height="720" filter="url(#grain)"/>
     </svg>`,
     hotspots: [
       { id: 'shed', x: 81, y: 62, icon: 'lock', label: 'Locked shed', show: s => !s.flags.shedOpen,
@@ -175,7 +267,7 @@ const SCENES = {
         act: s => { s.flags.appleTaken = true; s.inv.push('apple'); sfx.take(); say('Mara', 'A crisp red apple. Biscuit loves these — and a happy cat is good luck before a storm.'); spend(s, 1); } },
       { id: 'well', x: 26, y: 78, icon: 'look', label: 'Old well', show: () => true,
         act: s => say('Mara', 'The old well. Its bucket rope is frayed and the water is too brackish for the lamp — best leave it be.') },
-      { id: 'cat2', x: 60, y: 85, icon: 'talk', label: 'Biscuit the cat', show: s => !s.flags.catFed,
+      { id: 'cat2', x: 68, y: 71, icon: 'talk', label: 'Biscuit the cat', show: s => !s.flags.catFed,
         act: s => {
           if (s.selected === 'apple') { useAppleOnCat(s); return; }
           sfx.meow(); say('Biscuit', 'Mrrp! Biscuit weaves around your legs, hoping for a treat from the apple tree.');
@@ -192,23 +284,39 @@ const SCENES = {
     mara: { left: '38%', bottom: '6%' },
     svg: `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
       <rect width="1280" height="480" fill="url(#skyStorm)"/>
-      <g fill="#5b6b7a"><ellipse cx="300" cy="120" rx="150" ry="40"/><ellipse cx="800" cy="80" rx="180" ry="44"/><ellipse cx="1150" cy="170" rx="140" ry="36"/></g>
-      <path d="M250 130 q12 -12 24 0 M300 100 q12 -12 24 0 M950 150 q12 -12 24 0" stroke="#2a2113" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g fill="#2f3d4d"><ellipse cx="300" cy="110" rx="170" ry="42"/><ellipse cx="800" cy="70" rx="200" ry="46"/><ellipse cx="1150" cy="160" rx="150" ry="38"/></g>
+      <g fill="#5b6b7a"><ellipse cx="420" cy="150" rx="130" ry="30"/><ellipse cx="980" cy="110" rx="140" ry="30"/></g>
+      <path d="M1040 30 L1020 80 L1036 76 L1018 130 L1052 70 L1038 74 L1058 30 Z" fill="#ffe98a" opacity=".85"/>
+      <path d="M250 130 q12 -12 24 0 M300 100 q12 -12 24 0 M950 150 q12 -12 24 0 M180 90 q12 -12 24 0" stroke="#f7ecd2" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M120 60 l-14 30 M220 40 l-14 30 M420 80 l-14 30 M640 50 l-14 30 M860 70 l-14 30 M1180 60 l-14 30 M520 140 l-14 30 M760 130 l-14 30 M1100 210 l-14 30" stroke="#a8c8ec" stroke-width="3" stroke-linecap="round" opacity=".55"/>
       <rect y="470" width="1280" height="250" fill="url(#seaGrad)"/>
       <path d="M0 500 q40 -14 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#cfe8f7" stroke-width="3" fill="none" opacity=".5"/>
+      <path d="M0 540 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#cfe8f7" stroke-width="2" fill="none" opacity=".3"/>
       <path d="M0 720 L0 640 L220 600 L380 720 Z" fill="#6b6f75"/>
       <path d="M900 720 L1080 620 L1280 660 L1280 720 Z" fill="#5b5f66"/>
       <path d="M380 720 L520 660 L760 660 L900 720 Z" fill="#7d8187"/>
+      <path d="M60 660 q30 -26 60 0 q30 -26 60 0 M1000 660 q30 -26 60 0 q30 -26 60 0 M420 690 q30 -26 60 0 q30 -26 60 0" stroke="#f7ecd2" stroke-width="5" fill="none" opacity=".8" stroke-linecap="round"/>
+      <path d="M180 640 q20 -18 40 0 M1120 650 q20 -18 40 0" stroke="#f7ecd2" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/>
       <g><rect x="560" y="120" width="170" height="560" fill="url(#towerGrad)"/>
         <rect x="560" y="240" width="170" height="52" fill="#c05a4a"/><rect x="560" y="420" width="170" height="52" fill="#c05a4a"/>
+        <rect x="600" y="300" width="26" height="40" rx="4" fill="#2a2113"/><rect x="664" y="300" width="26" height="40" rx="4" fill="#2a2113"/>
+        <rect x="600" y="500" width="26" height="40" rx="4" fill="#2a2113"/><rect x="664" y="500" width="26" height="40" rx="4" fill="#2a2113"/>
+        <circle cx="580" cy="140" r="3" fill="#8a7f70"/><circle cx="710" cy="140" r="3" fill="#8a7f70"/><circle cx="580" cy="380" r="3" fill="#8a7f70"/><circle cx="710" cy="380" r="3" fill="#8a7f70"/>
         <rect x="540" y="96" width="210" height="26" rx="6" fill="#5b4632"/>
         <rect x="580" y="40" width="130" height="58" fill="#2a2113"/>
-        <rect x="596" y="52" width="26" height="34" fill="#8a93a0"/><rect x="632" y="52" width="26" height="34" fill="#8a93a0"/><rect x="668" y="52" width="26" height="34" fill="#8a93a0"/>
+        <rect x="596" y="52" width="26" height="34" fill="#5b6b7a"/><rect x="632" y="52" width="26" height="34" fill="#5b6b7a"/><rect x="668" y="52" width="26" height="34" fill="#5b6b7a"/>
         <path d="M570 40 L645 8 L720 40 Z" fill="#a34d4d"/>
         <rect x="620" y="580" width="60" height="100" rx="8" fill="#3c2f22"/>
+        <path d="M628 600 v60 M640 600 v60 M652 600 v60" stroke="#6b4a2f" stroke-width="4"/>
         <circle cx="672" cy="632" r="6" fill="#e8b73c"/>
-        <path d="M620 580 h60 M620 612 h60" stroke="#6b4a2f" stroke-width="4"/></g>
-      <g><rect x="300" y="600" width="60" height="46" fill="#e8b73c"/><rect x="360" y="612" width="52" height="34" fill="#d9a441"/></g>
+        <path d="M620 580 h60 M620 612 h60" stroke="#6b4a2f" stroke-width="4"/>
+        <path d="M630 470 q-4 30 2 60 M700 470 q4 30 -2 60" stroke="#a34d4a" stroke-width="4" fill="none" opacity=".7"/></g>
+      <g><circle cx="480" cy="668" r="26" fill="none" stroke="#a97c50" stroke-width="7"/><circle cx="480" cy="668" r="16" fill="none" stroke="#a97c50" stroke-width="6"/><circle cx="480" cy="668" r="7" fill="none" stroke="#a97c50" stroke-width="5"/></g>
+      <g><path d="M760 640 v-70" stroke="#5b4632" stroke-width="6"/><path d="M748 570 h24 l-4 -26 h-16z" fill="#5b4632"/><rect x="750" y="548" width="20" height="16" fill="#3c4a5c"/></g>
+      <g><rect x="300" y="600" width="60" height="46" fill="#e8b73c"/><rect x="360" y="612" width="52" height="34" fill="#d9a441"/><path d="M300 622 h60 M300 600 l60 46 M360 600 l-60 46" stroke="#a97c50" stroke-width="3"/><text x="280" y="584" font-size="16" fill="#f7ecd2" text-anchor="middle" font-family="Georgia, serif">WICKS</text></g>
+      <rect width="1280" height="720" fill="#2c3e50" opacity=".05"/>
+      <rect width="1280" height="720" fill="url(#vignette)"/>
+      <rect width="1280" height="720" filter="url(#grain)"/>
     </svg>`,
     hotspots: [
       { id: 'door', x: 50, y: 86, icon: 'lock', label: 'Stuck tower door', show: s => !s.flags.doorOpen,
@@ -235,29 +343,51 @@ const SCENES = {
     mara: { left: '8%', bottom: '6%' },
     svg: `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
       <rect width="1280" height="720" fill="#6b4a2f"/>
-      <path d="M0 0 H1280 V720 H0 Z" fill="none"/>
       <path d="M180 0 V720 M420 0 V720 M860 0 V720 M1100 0 V720" stroke="#5b3d26" stroke-width="10" opacity=".7"/>
+      <path d="M180 180 H420 M180 540 H420 M860 180 H1100 M860 540 H1100" stroke="#5b3d26" stroke-width="4" opacity=".5"/>
+      <circle cx="300" cy="90" r="4" fill="#8a6a2f"/><circle cx="300" cy="630" r="4" fill="#8a6a2f"/><circle cx="980" cy="90" r="4" fill="#8a6a2f"/><circle cx="980" cy="630" r="4" fill="#8a6a2f"/>
+      <g><rect x="52" y="60" width="16" height="600" fill="#8a6a2f"/><rect x="76" y="60" width="12" height="600" fill="#b5763a"/>
+        <rect x="48" y="180" width="44" height="14" fill="#d9a441"/><rect x="48" y="420" width="44" height="14" fill="#d9a441"/>
+        <circle cx="60" cy="300" r="18" fill="#f7ecd2" stroke="#8a6a2f" stroke-width="4"/><path d="M60 300 L72 288" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="300" r="3" fill="#2a2113"/></g>
+      <g><rect x="1200" y="60" width="16" height="600" fill="#8a6a2f"/><rect x="1220" y="60" width="12" height="600" fill="#b5763a"/>
+        <rect x="1196" y="240" width="44" height="14" fill="#d9a441"/><rect x="1196" y="480" width="44" height="14" fill="#d9a441"/></g>
       <g><path d="M120 120 a120 150 0 0 1 240 0 V420 H120 Z" fill="#3c4a5c"/>
         <path d="M140 150 a100 120 0 0 1 200 0 V400 H140 Z" fill="url(#skyStorm)"/>
         <path d="M170 200 l-14 26 M210 180 l-14 26 M250 200 l-14 26 M290 180 l-14 26" stroke="#a8c8ec" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="200" cy="300" r="3" fill="#cfe8f7" opacity=".8"/><circle cx="300" cy="240" r="2.5" fill="#cfe8f7" opacity=".8"/><circle cx="250" cy="340" r="3" fill="#cfe8f7" opacity=".8"/>
         <path d="M240 120 V400 M120 260 H360" stroke="#5b3d26" stroke-width="12"/></g>
       <g><path d="M920 120 a120 150 0 0 1 240 0 V420 H920 Z" fill="#3c4a5c"/>
         <path d="M940 150 a100 120 0 0 1 200 0 V400 H940 Z" fill="url(#skyStorm)"/>
         <path d="M970 200 l-14 26 M1010 180 l-14 26 M1050 200 l-14 26" stroke="#a8c8ec" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="1000" cy="300" r="3" fill="#cfe8f7" opacity=".8"/><circle cx="1100" cy="240" r="2.5" fill="#cfe8f7" opacity=".8"/>
         <path d="M1040 120 V400 M920 260 H1160" stroke="#5b3d26" stroke-width="12"/></g>
+      <g><path d="M60 0 v180" stroke="#5b4632" stroke-width="4"/>
+        <path d="M36 180 h48 l-8 20 h-32z" fill="#5b4632"/>
+        <circle cx="60" cy="206" r="20" fill="url(#glow)"/>
+        <circle cx="60" cy="204" r="8" fill="#ffe98a"/></g>
       <g id="lamp-glow"></g>
       <g><ellipse cx="640" cy="640" rx="180" ry="26" fill="#4a3421"/>
         <rect x="600" y="560" width="80" height="80" rx="8" fill="#8a6a2f"/>
+        <circle cx="640" cy="600" r="16" fill="#f7ecd2" stroke="#5b4632" stroke-width="4"/>
+        <path d="M640 600 L650 590" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/><circle cx="640" cy="600" r="3" fill="#2a2113"/>
         <rect x="560" y="330" width="160" height="230" rx="26" fill="#c9a06b" stroke="#8a6a2f" stroke-width="6"/>
+        <circle cx="572" cy="342" r="4" fill="#8a6a2f"/><circle cx="708" cy="342" r="4" fill="#8a6a2f"/><circle cx="572" cy="548" r="4" fill="#8a6a2f"/><circle cx="708" cy="548" r="4" fill="#8a6a2f"/>
         <rect id="lamp-glass" x="584" y="352" width="112" height="186" rx="16" fill="#7d8a94" opacity=".9"/>
+        <path d="M600 360 L640 530 M620 360 L660 530" stroke="#fff" stroke-width="5" opacity=".28" stroke-linecap="round"/>
         <path id="lamp-flame" d="M640 500 q26 -40 0 -66 q-26 26 0 66z" fill="#ff9d2e" style="display:none"/>
         <ellipse id="lamp-wick" cx="640" cy="505" rx="14" ry="8" fill="#2a2113"/>
         <path d="M560 330 L640 280 L720 330 Z" fill="#8a6a2f"/>
         <rect x="632" y="252" width="16" height="30" fill="#5b4632"/></g>
+      <g fill="#ffe98a" opacity=".55"><circle cx="520" cy="300" r="2.5"/><circle cx="760" cy="260" r="2"/><circle cx="560" cy="420" r="2"/><circle cx="720" cy="380" r="2.5"/><circle cx="500" cy="480" r="2"/><circle cx="780" cy="470" r="2"/></g>
       <g><path d="M950 560 L1010 470 L1070 560 Z" fill="#7d5732"/><rect x="940" y="556" width="140" height="12" rx="4" fill="#a97c50"/>
         <rect x="972" y="500" width="76" height="52" rx="4" fill="#f7ecd2" transform="rotate(-8 1010 526)"/>
-        <path d="M982 512 h56 M982 524 h56 M982 536 h40" stroke="#5b6b7a" stroke-width="3" transform="rotate(-8 1010 526)"/></g>
+        <path d="M982 512 h56 M982 524 h56 M982 536 h40" stroke="#5b6b7a" stroke-width="3" transform="rotate(-8 1010 526)"/>
+        <path d="M1076 540 q14 -10 8 -24 q-10 -4 -14 6 q-3 10 6 18" stroke="#f7ecd2" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="1052" y="546" width="14" height="16" rx="2" fill="#2a2113"/></g>
       <g id="cat-sill"></g>
+      <rect width="1280" height="720" fill="#ffd94d" opacity=".04"/>
+      <rect width="1280" height="720" fill="url(#vignette)"/>
+      <rect width="1280" height="720" filter="url(#grain)"/>
     </svg>`,
     hotspots: [
       { id: 'lamp', x: 50, y: 58, icon: 'use', label: 'The great lamp', show: () => true,
@@ -285,7 +415,7 @@ const SCENES = {
         act: s => say('Mara', 'Grandad’s logbook: “Clean the glass. Fill the oil. Strike the match — in that order, or the light will smoke and die.”') },
       { id: 'window', x: 19, y: 36, icon: 'look', label: 'Storm window', show: () => true,
         act: s => say('Mara', 'Lightning over the black water. The storm is nearly here — ' + s.moves + ' moves left, keeper. Steady now.') },
-      { id: 'cat3', x: 82, y: 56, icon: 'talk', label: 'Biscuit the cat', show: s => s.flags.catFed,
+      { id: 'cat3', x: 86, y: 44, icon: 'talk', label: 'Biscuit the cat', show: s => s.flags.catFed,
         act: s => { sfx.meow(); say('Biscuit', 'Purrr. Biscuit curls on the warm sill, watching the lamp with round, proud eyes.'); } },
       { id: 'stairs-down', x: 50, y: 90, icon: 'walk', label: 'Down to the tower door', nav: 'lighthouse', show: () => true,
         act: s => { sfx.click(); goTo(s, 'lighthouse'); } }
@@ -408,14 +538,16 @@ function render() {
     });
     slot.appendChild(b); invEl.appendChild(slot);
   });
-  for (let i = state.inv.length; i < 5; i++) {
+  /* Three slots is all a keeper ever carries at once (key+oil+apple, or
+     oil+matches+rag), so the strip stays full instead of half-empty. */
+  for (let i = state.inv.length; i < 3; i++) {
     const slot = document.createElement('div'); slot.className = 'inv-slot';
     invEl.appendChild(slot);
   }
   if (state.scene === 'lamproom') {
     renderLamp();
     const sill = $('cat-sill');
-    if (sill && state.flags.catFed) sill.innerHTML = catSVG(1010, 380, 1.1, false);
+    if (sill && state.flags.catFed) sill.innerHTML = catSVG(1010, 412, 1.0, false);
   }
 }
 
