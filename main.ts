@@ -1,3 +1,7 @@
+// Entrypoint for "The Lighthouse Keeper's Cat", this entry's point-and-click game:
+// a lighthouse keeper gets 30 moves to light the lamp before the storm arrives.
+// The game itself lives in game/ (plain HTML/CSS/JS, no network); this file only
+// hands game/ and screenshots/ to the judge as /output/dossier.json.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +25,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Fail fast when the game page is missing instead of handing in an empty game.
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  console.error('main.ts: game/index.html is missing, nothing to hand in');
+  process.exit(1);
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
